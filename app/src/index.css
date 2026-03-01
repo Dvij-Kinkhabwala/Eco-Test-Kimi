@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 160 100% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 100% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 100% 10%;
+    --primary: 158 100% 24%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 30% 96%;
+    --secondary-foreground: 158 100% 24%;
+    --muted: 160 20% 96%;
+    --muted-foreground: 160 10% 40%;
+    --accent: 158 100% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 20% 90%;
+    --input: 160 20% 90%;
+    --ring: 158 100% 24%;
+    --radius: 0.5rem;
+    
+    --eco-dark: #003d2a;
+    --eco-primary: #007a52;
+    --eco-accent: #00c78a;
+    --eco-light: #e6f7f1;
+    --eco-cream: #f5f5f0;
+    --eco-dark-bg: #1a1a1a;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-eco-dark {
+    background-color: var(--eco-dark);
+  }
+  .bg-eco-primary {
+    background-color: var(--eco-primary);
+  }
+  .text-eco-accent {
+    color: var(--eco-accent);
+  }
+  .text-eco-primary {
+    color: var(--eco-primary);
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-count-up {
+  animation: countUp 0.6s ease-out forwards;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero overlay gradient */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 61, 42, 0.7) 0%,
+    rgba(0, 61, 42, 0.5) 50%,
+    rgba(0, 61, 42, 0.8) 100%
+  );
+}
+
+/* Card hover effects */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 61, 42, 0.15);
+}
+
+.case-study-card {
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.case-study-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--eco-accent);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-8 py-4 bg-white text-eco-dark font-semibold text-sm tracking-wider uppercase transition-all duration-300;
+}
+
+.btn-primary:hover {
+  @apply bg-eco-light;
+}
+
+.btn-outline {
+  @apply px-8 py-4 border border-white/30 text-white font-semibold text-sm tracking-wider uppercase transition-all duration-300;
+}
+
+.btn-outline:hover {
+  @apply bg-white/10 border-white/50;
+}
+
+/* Navigation */
+.nav-scrolled {
+  @apply bg-white/95 backdrop-blur-md shadow-sm;
+}
+
+.nav-scrolled .nav-link {
+  @apply text-eco-dark;
+}
+
+/* Stats counter */
+.stat-number {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Pillar card */
+.pillar-card {
+  @apply p-8 border border-gray-200 transition-all duration-300;
+}
+
+.pillar-card:hover {
+  @apply border-eco-primary shadow-lg;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--eco-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--eco-dark);
+}
